@@ -1,4 +1,6 @@
 ﻿using E_CommerceData;
+using E_CommerceData.Entities;
+using E_CommerceManagementSystem.DTOs;
 using Microsoft.AspNetCore.Mvc;
 
 namespace E_CommerceManagementSystem.Controllers
@@ -74,6 +76,56 @@ namespace E_CommerceManagementSystem.Controllers
                 Price = p.Price
             }).ToList();
             return Ok(products);
+        }
+        [HttpPost("AddProduct")]
+    public IActionResult AddProduct(CreateProductDto product)
+        {
+            using E_CommerceContext commerceContext = new E_CommerceContext();
+            Product product1 = new Product
+            {
+                Name = product.Name,
+                Description = product.Description,
+                IsAvailable = product.IsAvailable,
+                CategoryId = product.CategoryId,
+                Price = product.Price,
+                StockQuantity = product.StockQuantity
+
+            };
+            commerceContext.Products.Add(product1);
+            commerceContext.SaveChanges();
+            return StatusCode(StatusCodes.Status201Created);
+        }
+        [HttpPut("UpdateProduct/{id}")]
+    public IActionResult UpdateProduct(UpdateProductDto updateProduct, int id)
+        {
+            using E_CommerceContext context = new E_CommerceContext();
+            Product product = context.Products.FirstOrDefault(p=>p.Id == id);
+            if(product == null)
+            {
+                return NotFound();
+            }
+            product.Name = updateProduct.Name;
+            product.Description = updateProduct.Description;
+            product.Price = updateProduct.Price;
+            product.StockQuantity = updateProduct.StockQuantity;
+            product.IsAvailable = updateProduct.IsAvailable;
+            context.SaveChanges();
+            return Ok("Updated Successfully");
+
+        }
+        [HttpDelete("DeleteProduct/{id}")]
+    public IActionResult DeleteProduct(int id)
+        {
+            using E_CommerceContext context = new E_CommerceContext();
+            Product product = context.Products.FirstOrDefault(p => p.Id == id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            context.Products.Remove(product);
+            context.SaveChanges();
+            return NotFound();
+
         }
     }
 }
