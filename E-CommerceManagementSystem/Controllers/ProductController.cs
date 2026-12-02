@@ -2,6 +2,7 @@
 using E_CommerceData.Entities;
 using E_CommerceManagementSystem.DTOs;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace E_CommerceManagementSystem.Controllers
 {
@@ -57,7 +58,7 @@ namespace E_CommerceManagementSystem.Controllers
     public IActionResult GetProductsByCategory(string category)
         {
             using E_CommerceContext context = new E_CommerceContext();
-            var products = context.Products.Where(p => p.Category.Name.ToLower() == category.ToLower()).Select(p => new DTOs.ProductDto
+            var products = context.Products.Include(p => p.Category).Where(p => p.Category.Name.ToLower() == category.ToLower()).Select(p => new DTOs.ProductDto
             {
                 Id = p.Id,
                 Name = p.Name,
@@ -99,7 +100,7 @@ namespace E_CommerceManagementSystem.Controllers
     public IActionResult UpdateProduct(UpdateProductDto updateProduct, int id)
         {
             using E_CommerceContext context = new E_CommerceContext();
-            Product product = context.Products.FirstOrDefault(p=>p.Id == id);
+            Product? product = context.Products.FirstOrDefault(p=>p.Id == id);
             if(product == null)
             {
                 return NotFound();
@@ -117,7 +118,7 @@ namespace E_CommerceManagementSystem.Controllers
     public IActionResult DeleteProduct(int id)
         {
             using E_CommerceContext context = new E_CommerceContext();
-            Product product = context.Products.FirstOrDefault(p => p.Id == id);
+            Product? product = context.Products.FirstOrDefault(p => p.Id == id);
             if (product == null)
             {
                 return NotFound();

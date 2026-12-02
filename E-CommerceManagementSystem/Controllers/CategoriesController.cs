@@ -52,7 +52,7 @@ namespace E_CommerceManagementSystem.Controllers
         public IActionResult UpdateCategory(int id, CreateCategoryDto updateCategory)
         {
             using E_CommerceContext context = new E_CommerceContext();
-            Category category = context.Categories.FirstOrDefault(c => c.Id == id);
+            Category? category = context.Categories.FirstOrDefault(c => c.Id == id);
             if(category == null)
             {
                 return NotFound();
@@ -66,7 +66,7 @@ namespace E_CommerceManagementSystem.Controllers
         public IActionResult DeleteCategory(int id)
         {
             using E_CommerceContext context = new E_CommerceContext();
-            Category category = context.Categories.FirstOrDefault(c => c.Id == id);
+            Category? category = context.Categories.FirstOrDefault(c => c.Id == id);
             if (category == null)
             {
                 return NotFound();
